@@ -11,6 +11,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip damageSFX;
     [SerializeField] private AudioClip coinSFX;
     [SerializeField] private AudioClip bossBattleMusic;
+    [SerializeField] private AudioClip[] screamingSounds; // Array of screaming sound effects
 
     [SerializeField] private float musicVolume = 0.5f;
     [SerializeField] private float sfxVolume = 0.8f;
@@ -40,7 +41,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Play explosion sound effect
+    /// Play explosion sound effect with screaming
     /// </summary>
     public void PlayExplosion()
     {
@@ -48,7 +49,22 @@ public class AudioManager : MonoBehaviour
         {
             sfxSource.volume = sfxVolume;
             sfxSource.PlayOneShot(explosionSFX);
-            Debug.Log("Explosion sound played");
+            PlayScream(); // Add screaming to explosion
+            Debug.Log("Explosion sound played with screaming!");
+        }
+    }
+
+    /// <summary>
+    /// Play screaming sound effect (randomly selected from array)
+    /// </summary>
+    public void PlayScream()
+    {
+        if (sfxSource != null && screamingSounds != null && screamingSounds.Length > 0)
+        {
+            AudioClip randomScream = screamingSounds[Random.Range(0, screamingSounds.Length)];
+            sfxSource.volume = sfxVolume;
+            sfxSource.PlayOneShot(randomScream);
+            Debug.Log("Screaming sound played!");
         }
     }
 
